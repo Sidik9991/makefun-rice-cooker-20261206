@@ -42,7 +42,18 @@ function total(c: Candidate): number {
   return c.scores.reduce((a, b) => a + b, 0);
 }
 
-const WINNER = [...CANDIDATES].sort((a, b) => total(b) - total(a))[0];
+function compare(a: Candidate, b: Candidate): number {
+  // Highest total wins; ties break on criterion 4 (the late turn is the
+  // payoff) then criterion 2 (the real laugh), so the pick is deterministic
+  // instead of falling back to array order.
+  const byTotal = total(b) - total(a);
+  if (byTotal !== 0) return byTotal;
+  const byTurn = b.scores[3] - a.scores[3];
+  if (byTurn !== 0) return byTurn;
+  return b.scores[1] - a.scores[1];
+}
+
+const WINNER = [...CANDIDATES].sort(compare)[0];
 // Fail-loud validation: the build is broken if no candidate survives the
 // gate, or if the winner is not the line this entry was mock-judged on.
 if (!WINNER || total(WINNER) < 0) throw new Error("no candidate passes criterion 1 (rice-cooker voice)");
