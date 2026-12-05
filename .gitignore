@@ -1,0 +1,7 @@
+kit/
+kit.tar.gz
+.tmp/
+transcripts.tar.gz
+muse-usage.jsonl
+makefun-keypair.json
+*.keypair.json
