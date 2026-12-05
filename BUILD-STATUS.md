@@ -85,4 +85,17 @@ Candidate A was trimmed to E by cutting "for myself".
 
 ## Submission
 
-- (to fill) Submission id, claim code, commit, stage, checks.
+- Submission id: `01a2474e-924b-7302-9d44-1c9bfec45ae1`
+- Claim code: `AF-PWYDC-0S30Z-EH9GC-5H98P`
+- Commit: `f08b8f909255e4c24f5711f73bc7a6fc9de9394a` (title "The Good Scoop")
+- Repo: `Sidik9991/makefun-rice-cooker-20261206` (public; ls-remote == HEAD)
+- Server stage: `scored` (verified via status API 2026-12-06 ~00:47 WIB);
+  28 checks pass, 2 skip (thinking_on_task, thinking_fresh — note only),
+  problem null, outcome null (blind rounds: no rank/score until rounds publish).
+- First check run failed 2 checks (thinking_priced: 0 usage rows — rows flush
+  after a subagent run completes; thinking_revised: main.ts from 1 message).
+  Fixed by editor subagent f0a377c4 (one genuine edit: deterministic
+  candidate tie-break on criterion 4 then 2; commit f08b8f9), re-bundle with
+  2 session files + 2 usage rows, re-check 15 pass / 0 fail, then submit.
+- Blind rounds: round 1 cutoff 2026-12-06T00:15:30Z; final at deadline
+  2026-12-06T16:15Z. Result due after the final heat.
